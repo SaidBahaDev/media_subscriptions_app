@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:client",
+ "creation": "2026-01-06 22:43:26.832604",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client",
+  "service",
+  "username",
+  "ref",
+  "column_break_cjgm",
+  "price",
+  "start_date",
+  "duration",
+  "section_break_pkhh",
+  "paid",
+  "paiement_methode",
+  "paiment_claimed",
+  "column_break_aefm",
+  "vpn",
+  "vpn_start_date",
+  "device_id",
+  "vpn_paid",
+  "vpn_paiement_methode",
+  "section_break_hszz",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Media Client",
+   "unique": 1
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "Service"
+  },
+  {
+   "default": "Today",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start date"
+  },
+  {
+   "default": "12",
+   "description": "Duration in months",
+   "fieldname": "duration",
+   "fieldtype": "Select",
+   "hide_days": 1,
+   "hide_seconds": 1,
+   "label": "Duration",
+   "options": "1\n6\n12"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Int",
+   "label": "Price"
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username"
+  },
+  {
+   "fieldname": "ref",
+   "fieldtype": "Data",
+   "label": "Ref"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid",
+   "fieldtype": "Check",
+   "label": "Paid"
+  },
+  {
+   "depends_on": "eval:doc.paid",
+   "fieldname": "paiement_methode",
+   "fieldtype": "Data",
+   "label": "Paiement methode"
+  },
+  {
+   "default": "0",
+   "fieldname": "vpn",
+   "fieldtype": "Check",
+   "label": "VPN"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note"
+  },
+  {
+   "fieldname": "column_break_cjgm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_pkhh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_aefm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.vpn",
+   "fieldname": "vpn_start_date",
+   "fieldtype": "Date",
+   "label": "Vpn start date"
+  },
+  {
+   "depends_on": "eval:doc.vpn",
+   "fieldname": "device_id",
+   "fieldtype": "Data",
+   "label": "Device ID"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.vpn",
+   "fieldname": "vpn_paid",
+   "fieldtype": "Check",
+   "label": "Paid"
+  },
+  {
+   "depends_on": "eval:doc.vpn_paid",
+   "fieldname": "vpn_paiement_methode",
+   "fieldtype": "Data",
+   "label": "Paiement methode"
+  },
+  {
+   "fieldname": "section_break_hszz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.paid",
+   "fieldname": "paiment_claimed",
+   "fieldtype": "Check",
+   "label": "Claimed"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-08 10:17:28.729536",
+ "modified_by": "Administrator",
+ "module": "Media Subscriptions",
+ "name": "Subscription",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
